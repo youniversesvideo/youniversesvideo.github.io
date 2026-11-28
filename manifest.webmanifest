@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "YOUNIVERSES",
+  "short_name": "YOUNIVERSES",
+  "description": "Editor de vídeo, convertidor de archivos y herramientas para creadores. Todo en tu dispositivo.",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#6C5CE7",
+  "lang": "es",
+  "categories": ["productivity", "photo", "utilities"],
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Editor de vídeo", "short_name": "Editor", "url": "/editor/", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Convertidor", "short_name": "Convertidor", "url": "/convertidor/", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

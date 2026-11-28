@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es" data-title-es="Programador de YouTube · YOUNIVERSES" data-title-en="YouTube scheduler · YOUNIVERSES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){var l;try{l=localStorage.getItem("yv-lang")}catch(e){}if(l!=="es"&&l!=="en")l=/^es/i.test(navigator.language||"es")?"es":"en";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;})();</script>
+  <script>(function(){var t;try{t=localStorage.getItem("yv-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+  <title>Programador de YouTube · YOUNIVERSES</title>
+  <meta name="description" content="Aplicación de escritorio para programar la publicación de vídeos y Shorts en tu canal de YouTube.">
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#6C5CE7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YOUNIVERSES">
+  <meta property="og:title" content="Programador de YouTube · YOUNIVERSES">
+  <meta property="og:description" content="Aplicación de escritorio para programar la publicación de vídeos y Shorts en tu canal de YouTube.">
+  <meta property="og:image" content="https://youniversesvideo.github.io/img/simbolo-512.png">
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/site.js" defer></script>
+  <link rel="canonical" href="https://youniversesvideo.github.io/programador.html">
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="logo"><img class="logo-light" src="/img/logo.svg" alt="YOUNIVERSES" width="190" height="44"><img class="logo-dark" src="/img/logo-oscuro.svg" alt="YOUNIVERSES" width="190" height="44"></a>
+    <nav><a href="/"><span class="es">Inicio</span><span class="en">Home</span></a><a href="/editor/" target="_blank" rel="noopener"><span class="es">Editor</span><span class="en">Editor</span></a><a href="/convertidor/"><span class="es">Convertidor</span><span class="en">Converter</span></a><a class="es" href="/herramientas/">Herramientas</a><a class="en" href="/en/tools/">Tools</a><a href="/programador.html" class=on><span class="es">Programador</span><span class="en">Scheduler</span></a><a href="/contacto.html"><span class="es">Contacto</span><span class="en">Contact</span></a></nav>
+      <div class="tools-bar">
+        <button type="button" class="theme" data-theme-toggle aria-label="Modo claro u oscuro / Light or dark mode" title="Modo claro u oscuro / Light or dark mode"><span class="t-dark">☾</span><span class="t-light">☀</span></button>
+        <button type="button" class="install" hidden title="Instalar como app / Install as an app"><span class="es">⬇ Instalar</span><span class="en">⬇ Install</span></button>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-set-lang="es" aria-label="Español">ESP</button><button type="button" data-set-lang="en" aria-label="English">ENG</button>
+        </div>
+      </div>
+  </header>
+  <main>
+    <section class="hero small">
+      <img src="/img/simbolo-animado.svg" alt="" class="hero-mark" width="110" height="110">
+      <h1><span class="es">Programador de <span>YouTube</span></span><span class="en"><span>YouTube</span> scheduler</span></h1>
+      <p class="lead"><span class="es">Una aplicación de escritorio para Windows que sube tus vídeos y Shorts a tu propio canal y deja que YouTube los publique a la hora que elijas, aunque apagues el ordenador.</span><span class="en">A Windows desktop app that uploads your videos and Shorts to your own channel and lets YouTube publish them at the time you choose, even if you turn your computer off.</span></p>
+    </section>
+
+    <section class="card notice">
+      <h2><span class="es">⏳ Descarga aún no disponible</span><span class="en">⏳ Download not available yet</span></h2>
+      <p><span class="es">El programador está pasando la <b>revisión de YouTube</b> (la auditoría de cumplimiento de la API de YouTube que Google exige a las aplicaciones que suben vídeos). Hasta que termine, YouTube solo permite que la aplicación suba vídeos en modo privado, así que todavía no la ofrecemos para descargar.</span><span class="en">The scheduler is going through the <b>YouTube review</b> (the YouTube API compliance audit Google requires for apps that upload videos). Until it is complete, YouTube only lets the app upload private videos, so we are not offering it for download yet.</span></p>
+      <p><span class="es">En cuanto Google apruebe la revisión, publicaremos aquí la descarga para Windows. Si quieres que te avisemos, <a href="#avisame">apúntate abajo</a>.</span><span class="en">As soon as Google approves it, we will publish the Windows download here. If you want us to let you know, <a href="#avisame">sign up below</a>.</span></p>
+    </section>
+
+    <section class="steps">
+      <div><b>1</b><h3><span class="es">Conecta tu canal</span><span class="en">Connect your channel</span></h3><p><span class="es">Inicias sesión con tu cuenta de Google mediante OAuth y autorizas la subida de vídeos.</span><span class="en">You sign in with your Google account through OAuth and authorize video uploads.</span></p></div>
+      <div><b>2</b><h3><span class="es">Prepara el vídeo</span><span class="en">Prepare the video</span></h3><p><span class="es">Eliges el archivo, si es vídeo normal o Short, el título, la descripción, las etiquetas, la visibilidad y la fecha.</span><span class="en">You choose the file, whether it is a regular video or a Short, the title, description, tags, visibility and date.</span></p></div>
+      <div><b>3</b><h3><span class="es">Listo</span><span class="en">Done</span></h3><p><span class="es">El vídeo se sube como privado con fecha programada y YouTube lo publica solo a la hora elegida.</span><span class="en">The video is uploaded as private with a scheduled date, and YouTube publishes it at the chosen time.</span></p></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="es">Cómo usa el programador los datos de YouTube</span><span class="en">How the scheduler uses YouTube data</span></h2>
+      <ul class="clean">
+        <li><span class="es"><b>Subir vídeos</b> (permiso <code>youtube.upload</code>): solo los vídeos que tú eliges, con los datos que tú escribes.</span><span class="en"><b>Upload videos</b> (<code>youtube.upload</code> scope): only the videos you choose, with the details you write.</span></li>
+        <li><span class="es"><b>Leer el nombre de tu canal</b> (permiso <code>youtube.readonly</code>): para mostrar qué canal está conectado.</span><span class="en"><b>Read your channel name</b> (<code>youtube.readonly</code> scope): to show which channel is connected.</span></li>
+        <li><span class="es"><b>Todo se queda en tu ordenador.</b> No hay servidores de YOUNIVERSES: los vídeos y datos van directamente de tu PC a YouTube.</span><span class="en"><b>Everything stays on your computer.</b> There are no YOUNIVERSES servers: videos and data go straight from your PC to YouTube.</span></li>
+        <li><span class="es"><b>Puedes revocar el acceso cuando quieras</b> desde la propia aplicación («Desconectar» o «Borrar todos mis datos») o en la <a href="https://myaccount.google.com/permissions">página de permisos de tu cuenta de Google</a>.</span><span class="en"><b>You can revoke access at any time</b> from the app itself ("Desconectar" / Disconnect or "Borrar todos mis datos" / Delete all my data) or on your <a href="https://myaccount.google.com/permissions">Google Account permissions page</a>.</span></li>
+      </ul>
+      <p><span class="es">Al usar el programador aceptas los <a href="https://www.youtube.com/t/terms">Términos del servicio de YouTube</a>; Google trata tus datos según su <a href="https://policies.google.com/privacy">Política de privacidad</a>. Más detalles en nuestra <a href="/privacidad.html#programador">política de privacidad</a>.</span><span class="en">By using the scheduler you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; Google handles your data under its <a href="https://policies.google.com/privacy">Privacy Policy</a>. More details in our <a href="/privacidad.html#programador">privacy policy</a>.</span></p>
+    </section>
+
+    <section class="card newsletter" id="avisame">
+      <div class="nl-text">
+        <h2><span class="es">Avísame de las novedades</span><span class="en">Keep me posted</span></h2>
+        <p><span class="es">¿Quieres saber cuándo sale el programador de YouTube o una herramienta nueva? Escríbenos y te avisamos. Nada más: sin publicidad.</span><span class="en">Want to know when the YouTube scheduler or a new tool is out? Write to us and we'll let you know. Nothing else: no ads.</span></p>
+      </div>
+      <div class="nl-mail">
+        <a class="button es" href="mailto:youniverse.info@gmail.com?subject=Av%C3%ADsame%20de%20las%20novedades&amp;body=Hola%2C%20quiero%20que%20me%20avis%C3%A9is%20de%20las%20novedades%20de%20YOUNIVERSES%20%28programador%20de%20YouTube%2C%20herramientas%20nuevas%E2%80%A6%29.">✉ Avísame por correo</a><a class="button en" href="mailto:youniverse.info@gmail.com?subject=Keep%20me%20posted&amp;body=Hi%2C%20I%27d%20like%20to%20hear%20about%20YOUNIVERSES%20news%20%28YouTube%20scheduler%2C%20new%20tools%E2%80%A6%29.">✉ Notify me by email</a>
+        <p class="muted small"><span class="es">Se abrirá tu correo con el mensaje listo para enviar a <b>youniverse.info@gmail.com</b>. También puedes ver las <a href="/novedades.html">novedades</a>.</span><span class="en">Your email app will open with the message ready to send to <b>youniverse.info@gmail.com</b>. You can also check <a href="/novedades.html">what's new</a>.</span></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><a href="/editor/" target="_blank" rel="noopener">Editor</a> · <a href="/convertidor/"><span class="es">Convertidor</span><span class="en">Converter</span></a> · <a class="es" href="/herramientas/">Herramientas</a><a class="en" href="/en/tools/">Tools</a> · <a href="/programador.html"><span class="es">Programador</span><span class="en">Scheduler</span></a> · <a href="/novedades.html"><span class="es">Novedades</span><span class="en">What's new</span></a> · <a href="/contacto.html"><span class="es">Contacto</span><span class="en">Contact</span></a> · <a href="/privacidad.html"><span class="es">Privacidad</span><span class="en">Privacy</span></a> · <a href="/terminos.html"><span class="es">Términos</span><span class="en">Terms</span></a> · <a href="mailto:youniverse.info@gmail.com">youniverse.info@gmail.com</a></p>
+    <p class="fine"><span class="es">YOUNIVERSES no está afiliado, patrocinado ni respaldado por YouTube ni Google. El programador de YouTube utiliza los Servicios de la API de YouTube.</span><span class="en">YOUNIVERSES is not affiliated with, sponsored or endorsed by YouTube or Google. The YouTube scheduler uses the YouTube API Services.</span></p>
+    <p class="fine">© 2026 YOUNIVERSES</p>
+  </footer>
+
+</body>
+</html>

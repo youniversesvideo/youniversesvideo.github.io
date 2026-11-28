@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <style>
+    .spin { transform-origin: 60px 60px; animation: spin 9s linear infinite; }
+    .press { transform-origin: 60px 60px; animation: press 3.2s ease-in-out infinite; }
+    .tri { transform-origin: 62px 60px; animation: tri 3.2s ease-in-out infinite; }
+    .ripple { transform-origin: 60px 60px; animation: ripple 3.2s ease-out infinite; opacity: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes press { 0%, 72%, 100% { transform: scale(1); } 78% { transform: scale(.93); } 86% { transform: scale(1.04); } 92% { transform: scale(1); } }
+    @keyframes tri { 0%, 72%, 100% { transform: scale(1); } 78% { transform: scale(.78); } 86% { transform: scale(1.1); } 92% { transform: scale(1); } }
+    @keyframes ripple { 0%, 77% { transform: scale(1); opacity: 0; } 79% { opacity: .55; } 100% { transform: scale(1.75); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .spin, .press, .tri, .ripple { animation: none; } }
+  </style>
+  <circle class="ripple" cx="60" cy="60" r="30" fill="none" stroke="#6C5CE7" stroke-width="3"/>
+  <g class="spin"><g transform="translate(60 60) rotate(-18)"><path d="M -48.6 0 A 48.6 13.2 0 0 1 48.6 0" fill="none" stroke="#ECEBF5" stroke-width="3.9" stroke-linecap="round"/></g></g>
+  <g class="press">
+    <circle cx="60" cy="60" r="30" fill="#6C5CE7"/>
+    <path class="tri" d="M 51.6 47.4 L 73.8 60 L 51.6 72.6 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+  <g class="spin"><g transform="translate(60 60) rotate(-18)"><path d="M -48.6 0 A 48.6 13.2 0 0 0 48.6 0" fill="none" stroke="#ECEBF5" stroke-width="3.9" stroke-linecap="round"/>
+    <circle cx="34.992" cy="-9.24" r="4.2" fill="#ECEBF5"/></g></g>
+</svg>
