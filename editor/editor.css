@@ -321,3 +321,4 @@ input.time-edit { width: 6.6em; font: inherit; font-variant-numeric: tabular-num
   .menu-frame { display: block !important; }
 }
 .toast:not(:has(button, a)) { pointer-events: none; }
+.diag { white-space: pre-wrap; font-size: .72rem; color: var(--muted); background: #0006; border-radius: 8px; padding: .5rem .6rem; max-height: 120px; overflow: auto; user-select: text; }

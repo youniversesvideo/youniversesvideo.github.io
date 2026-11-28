@@ -1442,22 +1442,68 @@ async function runExport(quality, kind = "video") {
   exporting = true;
   select(null);
   let result = null, error = null;
-  const onProgress = (p, stage) => { bar.style.width = Math.round(p * 100) + "%"; label.textContent = stage === "audio" ? "Mezclando el sonido…" : stage === "mux" ? "Guardando el MP4…" : `${Math.round(p * 100)} %`; };
+  // vigilante: si la exportación rápida deja de avanzar (algunos navegadores o archivos la bloquean), se cancela y se usa la normal
+  let lastTick = Date.now(), stage = "prep";
+  const onProgress = (p, st) => { lastTick = Date.now(); stage = st; bar.style.width = Math.round(p * 100) + "%"; label.textContent = st === "audio" ? "Mezclando el sonido…" : st === "mux" ? "Guardando el MP4…" : `${Math.round(p * 100)} %`; };
+  const cancelled = new Promise((res) => ctrl.signal.addEventListener("abort", () => res("cancel"), { once: true }));
+  const log = []; // lo que ha pasado, para poder contarlo si algo falla
+  /** Ejecuta una exportación vigilada: si deja de avanzar o se cancela, se suelta enseguida. */
+  const watched = async (start, limits) => {
+    lastTick = Date.now(); stage = "prep";
+    let iv;
+    const watchdog = new Promise((res) => { iv = setInterval(() => {
+      const limit = limits[stage] || limits.def;
+      if (Date.now() - lastTick > limit) res("stall");
+    }, 1000); });
+    const run = start(); run.catch(() => {});
+    try { return await Promise.race([run, watchdog, cancelled]); } finally { clearInterval(iv); }
+  };
+  const resetEngine = () => {
+    engine.visualOnly = false; engine.skipMedia = null; engine.onWaiting = null; engine.onEnded = null;
+    try { engine.pause(); } catch {}
+    try { const a = engine.ensureAudio(); engine.master.disconnect(); engine.master.connect(a.destination); } catch {}
+  };
   try {
-    const f = await fastExportSupport(...Object.values(outputSize(project.format, quality))).catch(() => null);
-    if (f) result = await exportFast({ engine, project, media, quality, signal: ctrl.signal, visual: kind !== "black", audio: kind !== "mute", onProgress });
-  } catch (e) { console.warn("Exportación rápida no disponible, se usa la normal:", e); if (window.yvReport) window.yvReport(e, "export-fast"); result = null; }
+    // 1) exportación rápida (con la tarjeta gráfica y, si se atasca, por software)
+    for (const software of [false, true]) {
+      if (result || ctrl.signal.aborted) break;
+      const f = await Promise.race([fastExportSupport(...Object.values(outputSize(project.format, quality)), software).catch(() => null), cancelled]);
+      if (!f || f === "cancel") { log.push((software ? "rápida-sw" : "rápida") + ": no disponible"); continue; }
+      const fastCtrl = new AbortController();
+      const r = await watched(() => exportFast({ engine, project, media, quality, software, signal: fastCtrl.signal, visual: kind !== "black", audio: kind !== "mute", onProgress }),
+        { audio: 90000, mux: 90000, def: 20000 }).catch((e) => { log.push((software ? "rápida-sw" : "rápida") + ": " + (e.message || e)); return null; });
+      if (r === "stall" || r === "cancel") {
+        fastCtrl.abort(); resetEngine();
+        if (r === "stall") {
+          log.push((software ? "rápida-sw" : "rápida") + ": atascada en " + stage);
+          console.warn("La exportación rápida se atascó en la fase:", stage);
+          bar.style.width = "0%"; label.textContent = software ? "Pruebo con la exportación normal…" : "Reintentando de otra forma…";
+        }
+      } else if (r) result = r;
+    }
+  } catch (e) { console.warn("Exportación rápida no disponible, se usa la normal:", e); log.push("rápida: " + (e.message || e)); result = null; }
   try {
-    if (!result && !ctrl.signal.aborted) result = await exportProject({ engine, project, quality, signal: ctrl.signal, visual: kind !== "black", audio: kind !== "mute",
-      onProgress: (p) => { bar.style.width = Math.round(p * 100) + "%"; label.textContent = `${Math.round(p * 100)} %`; },
-      onPause: (paused) => { if (paused) label.textContent = "En pausa: vuelve a esta pestaña para continuar."; } });
+    // 2) exportación normal (en tiempo real), también vigilada
+    if (!result && !ctrl.signal.aborted) {
+      stage = "normal";
+      const r = await watched(() => exportProject({ engine, project, quality, signal: ctrl.signal, visual: kind !== "black", audio: kind !== "mute",
+        onProgress: (p) => { lastTick = Date.now(); bar.style.width = Math.round(p * 100) + "%"; label.textContent = `${Math.round(p * 100)} %`; },
+        onPause: (paused) => { lastTick = Date.now() + 3600e3; if (paused) label.textContent = "En pausa: vuelve a esta pestaña para continuar."; else lastTick = Date.now(); } }),
+        { def: 25000 });
+      if (r === "stall") { resetEngine(); log.push("normal: no avanza"); throw new Error("La exportación no avanza en este navegador."); }
+      if (r === "cancel") resetEngine(); else result = r;
+    }
   } catch (e) { error = e; }
+  if (ctrl.signal.aborted) { result = null; error = null; }
+  if (error) error.details = log;
   exporting = false;
   try { wake && wake.release(); } catch {}
   engine.seek(0);
   if (error) {
-    if (window.yvReport) window.yvReport(error, "exportar");
+    const ua = navigator.userAgentData ? navigator.userAgentData.brands.filter((b) => !/Not/.test(b.brand)).map((b) => b.brand + " " + b.version).join(", ") + " · " + (navigator.userAgentData.platform || "") : navigator.userAgent;
     dialog(h("h2", {}, "No se pudo exportar"), h("p", {}, String(error.message || error)),
+      h("p", { class: "hint" }, "Prueba a recargar la página y exportar otra vez, o con la calidad 720p. Si sigue fallando, mándanos una captura de este mensaje."),
+      h("pre", { class: "diag" }, [ua, ...(error.details || [])].join("\n")),
       h("div", { class: "btns" }, h("button", { class: "primary", onclick: closeDialog }, "Cerrar")));
     return;
   }

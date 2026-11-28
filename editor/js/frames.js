@@ -11,8 +11,13 @@ export class FrameProvider {
     if (typeof VideoDecoder === "undefined") return null;
     const d = await demuxVideo(blob);
     if (!d || !d.samples) return null;
-    const config = { codec: d.codec, codedWidth: d.width, codedHeight: d.height, ...(d.description ? { description: d.description } : {}), optimizeForLatency: false };
-    try { if (!(await VideoDecoder.isConfigSupported(config)).supported) return null; } catch { return null; }
+    const base = { codec: d.codec, codedWidth: d.width, codedHeight: d.height, ...(d.description ? { description: d.description } : {}), optimizeForLatency: false };
+    // Primero por software: los decodificadores de la tarjeta gráfica tienen pocos fotogramas libres y en algunos equipos se quedan parados.
+    let config = null;
+    for (const c of [{ ...base, hardwareAcceleration: "prefer-software" }, base]) {
+      try { if ((await VideoDecoder.isConfigSupported(c)).supported) { config = c; break; } } catch {}
+    }
+    if (!config) return null;
     // orden de decodificación ya es el del archivo; índice de fotogramas clave
     const p = new FrameProvider();
     Object.assign(p, { d, config, samples: d.samples, queue: [], cur: null, next: 0, flushed: false, err: null, dec: null, outWait: null });
@@ -26,7 +31,7 @@ export class FrameProvider {
     if (this.dec) try { this.dec.close(); } catch {}
     this.dec = new VideoDecoder({
       output: (f) => { this.queue.push(f); this.queue.sort((a, b) => a.timestamp - b.timestamp); },
-      error: (e) => { this.err = e; },
+      error: (e) => { this.err = e || new Error("decoder"); },
     });
     this.dec.configure(this.config);
   }
@@ -58,6 +63,7 @@ export class FrameProvider {
     }
     for (let guard = 0; guard < 100000; guard++) {
       if (this.err) throw this.err;
+      if (this.dead) throw new Error("descartado");
       while (this.queue.length && this.queue[0].timestamp <= us) { if (this.cur) this.cur.close(); this.cur = this.queue.shift(); }
       if (this.queue.length || this.flushed) break;
       if (this.next < this.samples.length) {
@@ -76,6 +82,7 @@ export class FrameProvider {
   }
 
   close() {
+    this.dead = true;
     for (const f of this.queue) f.close();
     this.queue = []; if (this.cur) this.cur.close(); this.cur = null;
     if (this.dec) try { this.dec.close(); } catch {}
