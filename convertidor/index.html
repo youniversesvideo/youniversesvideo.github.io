@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-title-es="Convertidor · YOUNIVERSES" data-title-en="Converter · YOUNIVERSES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){var l;try{l=localStorage.getItem("yv-lang")}catch(e){}if(l!=="es"&&l!=="en")l=/^es/i.test(navigator.language||"es")?"es":"en";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;})();</script>
+  <script>(function(){var t;try{t=localStorage.getItem("yv-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+  <title>Convertidor · YOUNIVERSES</title>
+  <meta name="description" content="Convierte audio, vídeo, imágenes, PDF y documentos de Office en tu propio dispositivo, sin subir archivos.">
+  <link rel="stylesheet" href="/convertidor/conv.css">
+  <script type="module" src="/i18n.js"></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#6C5CE7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YOUNIVERSES">
+  <meta property="og:title" content="Convertidor · YOUNIVERSES">
+  <meta property="og:description" content="Convierte audio, vídeo, imágenes, PDF y documentos de Office en tu propio dispositivo, sin subir archivos.">
+  <meta property="og:image" content="https://youniversesvideo.github.io/img/simbolo-512.png">
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/site.js" defer></script>
+  <link rel="canonical" href="https://youniversesvideo.github.io/convertidor/">
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="logo"><img class="logo-light" src="/img/logo.svg" alt="YOUNIVERSES" width="190" height="44"><img class="logo-dark" src="/img/logo-oscuro.svg" alt="YOUNIVERSES" width="190" height="44"></a>
+    <nav><a href="/"><span class="es">Inicio</span><span class="en">Home</span></a><a href="/editor/" target="_blank" rel="noopener"><span class="es">Editor</span><span class="en">Editor</span></a><a href="/convertidor/" class=on><span class="es">Convertidor</span><span class="en">Converter</span></a><a class="es" href="/herramientas/">Herramientas</a><a class="en" href="/en/tools/">Tools</a><a href="/programador.html"><span class="es">Programador</span><span class="en">Scheduler</span></a><a href="/contacto.html"><span class="es">Contacto</span><span class="en">Contact</span></a></nav>
+      <div class="tools-bar">
+        <button type="button" class="theme" data-theme-toggle aria-label="Modo claro u oscuro / Light or dark mode" title="Modo claro u oscuro / Light or dark mode"><span class="t-dark">☾</span><span class="t-light">☀</span></button>
+        <button type="button" class="install" hidden title="Instalar como app / Install as an app"><span class="es">⬇ Instalar</span><span class="en">⬇ Install</span></button>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-set-lang="es" aria-label="Español">ESP</button><button type="button" data-set-lang="en" aria-label="English">ENG</button>
+        </div>
+      </div>
+  </header>
+  <main>
+    <section class="hero small">
+      <h1><span class="es">Convertidor</span><span class="en">Converter</span></h1>
+      <p class="lead"><span class="es">Cambia el formato de tu audio, vídeo, imágenes y documentos sin subirlos a ningún sitio: todo se hace en tu dispositivo.</span><span class="en">Change the format of your audio, video, images and documents without uploading them anywhere: everything happens on your device.</span></p>
+    </section>
+    <section class="conv">
+      <nav class="conv-tabs" role="tablist">
+        <button data-tab="audio"><i>♪</i>Audio</button>
+        <button data-tab="video"><i>▶</i><span class="es">Vídeo</span><span class="en">Video</span></button>
+        <button data-tab="imagen"><i>▣</i><span class="es">Imagen</span><span class="en">Image</span></button>
+        <button data-tab="documentos"><i>⇄</i><span class="es">Documentos ↔ PDF</span><span class="en">Documents ↔ PDF</span></button>
+        <button data-tab="pdf"><i>▤</i>PDF</button>
+      </nav>
+      <div id="conv-panel" class="conv-panel"></div>
+    </section>
+    <div id="conv-toast" class="conv-toast" hidden></div>
+  </main>
+  <footer>
+    <p><a href="/editor/" target="_blank" rel="noopener">Editor</a> · <a href="/convertidor/"><span class="es">Convertidor</span><span class="en">Converter</span></a> · <a class="es" href="/herramientas/">Herramientas</a><a class="en" href="/en/tools/">Tools</a> · <a href="/programador.html"><span class="es">Programador</span><span class="en">Scheduler</span></a> · <a href="/novedades.html"><span class="es">Novedades</span><span class="en">What's new</span></a> · <a href="/contacto.html"><span class="es">Contacto</span><span class="en">Contact</span></a> · <a href="/privacidad.html"><span class="es">Privacidad</span><span class="en">Privacy</span></a> · <a href="/terminos.html"><span class="es">Términos</span><span class="en">Terms</span></a> · <a href="mailto:youniverse.info@gmail.com">youniverse.info@gmail.com</a></p>
+    <p class="fine"><span class="es">YOUNIVERSES no está afiliado, patrocinado ni respaldado por YouTube ni Google. El programador de YouTube utiliza los Servicios de la API de YouTube.</span><span class="en">YOUNIVERSES is not affiliated with, sponsored or endorsed by YouTube or Google. The YouTube scheduler uses the YouTube API Services.</span></p>
+    <p class="fine">© 2026 YOUNIVERSES</p>
+  </footer>
+<script type="module" src="/convertidor/js/app.js"></script>
+</body>
+</html>
